@@ -4,7 +4,7 @@ import employeesRoutes from './modules/employees/employees.routes'
 
 const router = Router()
 
-//router.use('/auth', authRoutes)
+router.use('/auth', authRoutes)
 router.use('/employees', employeesRoutes)
 
 export default router

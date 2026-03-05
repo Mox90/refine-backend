@@ -111,10 +111,18 @@ export const softDeleteEmployee = async (id: string, userId?: string) => {
 }
 
 export const listEmployees = async (query: any) => {
-  const { page, limit, search, departmentId } = query
+  const { page, limit, search, departmentId, employeeId } = query
   const { offset } = getPagination(page, limit)
 
   const filters = [eq(employees.isDeleted, false)]
+
+  if (employeeId) {
+    filters.push(eq(employees.id, employeeId))
+  }
+
+  if (departmentId) {
+    filters.push(eq(employees.departmentId, departmentId))
+  }
 
   if (search) {
     filters.push(ilike(employees.firstName, `%${search}%`))
